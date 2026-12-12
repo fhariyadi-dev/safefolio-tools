@@ -2,7 +2,7 @@
 
 Simple offline image and PDF tools that run directly in your browser. Files never leave your device.
 
-> **Live App:** https://fhariyadi-dev.github.io/safefolio-tools/
+> **Live App:** https://safefolio-tools.vercel.app
 
 Built for everyday image and PDF tasks (compressing photos, blurring IDs, removing EXIF/GPS data, merging or shrinking PDFs) without uploading personal documents to external servers.
 
