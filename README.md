@@ -1,10 +1,10 @@
 # SafeFolio
 
-**Private Image & PDF Workbench — 11 client-side tools, zero uploads, installable offline PWA.**
+**Private Image & PDF Workbench : 11 client-side tools, zero uploads, installable offline PWA.**
 
 > **Live App (Desktop & Mobile PWA):** `https://fhariyadi-dev.github.io/safefolio-tools/`
 
-SafeFolio is an open-source, zero-build workbench built for everyday image and PDF jobs where you never want sensitive documents—ID scans, bank statements, contracts, receipts, or personal photos—uploaded to unknown third-party servers.
+SafeFolio is an open-source, zero build workbench built for everyday image and PDF jobs where you never want sensitive documents ID scans, bank statements, contracts, receipts, or personal photos—uploaded to unknown third party servers.
 
 Every engine (`pdf-lib`, `pdf.js`, `JSZip`) and every font file is vendored locally inside the repository. Disconnect from the internet and every tool continues to work.
 
