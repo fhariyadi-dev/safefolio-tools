@@ -139,7 +139,7 @@ export function createPdfCompressTool({ onCountChange } = {}) {
       <div class="tool-head">
         <div>
           <h1 class="tool-title">${L("Compress PDF", "Kompres PDF")}</h1>
-          <p class="tool-desc">${L("Shrink heavy scanned or image-rich PDFs to meet upload limits (job portals, forms, email) entirely inside your browser.", "Kecilkan ukuran PDF hasil scan atau dokumen bergambar agar lolos batas upload (lamaran kerja, formulir, email) secara lokal.")}</p>
+          <p class="tool-desc">${L("Make large scanned or image-heavy PDFs smaller for email and upload forms.", "Kecilkan ukuran PDF hasil scan atau dokumen bergambar agar lolos batas upload formulir dan email.")}</p>
         </div>
         ${state.file ? `
           <div class="tool-head-actions">
@@ -153,8 +153,8 @@ export function createPdfCompressTool({ onCountChange } = {}) {
           <input type="file" id="pdfCompInput" accept="application/pdf,.pdf" aria-label="${L("Choose a PDF to compress", "Pilih PDF untuk dikompres")}">
           ${UPLOAD_ICON_SVG}
           <div>
-            <p class="dropzone-title">${L("Drop a PDF here to shrink its file size", "Seret file PDF ke sini untuk dikecilkan ukurannya")}</p>
-            <p class="dropzone-hint">${L("Best for scanned documents, decks, and photo-heavy PDFs — 0 B uploaded", "Paling efektif untuk dokumen scan, slide, dan PDF bergambar — 0 B diunggah")}</p>
+            <p class="dropzone-title">${L("Drop a PDF here to reduce file size", "Tarik file PDF ke sini untuk dikecilkan")}</p>
+            <p class="dropzone-hint">${L("Works best on scanned documents, slides, and PDFs with photos.", "Paling efektif untuk dokumen scan, slide, dan PDF bergambar.")}</p>
           </div>
           <span class="dropzone-cta">${L("Choose PDF", "Pilih PDF")}</span>
         </div>
@@ -163,9 +163,9 @@ export function createPdfCompressTool({ onCountChange } = {}) {
           <div class="field">
             <label for="pdfCompPreset">${L("Compression level", "Tingkat kompresi")}</label>
             <select id="pdfCompPreset" class="select">
-              <option value="strong" ${state.preset === "strong" ? "selected" : ""}>${L("Strong — smallest file (forms / ≤ 1 MB)", "Kuat — ukuran terkecil (formulir / ≤ 1 MB)")}</option>
-              <option value="balanced" ${state.preset === "balanced" ? "selected" : ""}>${L("Balanced — sharp & compact (recommended)", "Seimbang — tajam & ringkas (disarankan)")}</option>
-              <option value="light" ${state.preset === "light" ? "selected" : ""}>${L("Light — high clarity (print safe)", "Ringan — detail tinggi (aman cetak)")}</option>
+              <option value="strong" ${state.preset === "strong" ? "selected" : ""}>${L("Strong (smallest size, good for forms)", "Kuat (ukuran paling kecil, cocok untuk formulir)")}</option>
+              <option value="balanced" ${state.preset === "balanced" ? "selected" : ""}>${L("Balanced (clear & compact)", "Seimbang (tetap tajam & ringkas)")}</option>
+              <option value="light" ${state.preset === "light" ? "selected" : ""}>${L("Light (high quality for printing)", "Ringan (kualitas tinggi untuk cetak)")}</option>
             </select>
           </div>
 

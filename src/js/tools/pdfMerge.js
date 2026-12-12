@@ -106,8 +106,8 @@ export function createPdfMergeTool({ onCountChange } = {}) {
     container.innerHTML = `
       <div class="tool-head">
         <div>
-          <h1 class="tool-title">${L("Merge &amp; reorder PDFs", "Gabung &amp; urutkan PDF")}</h1>
-          <p class="tool-desc">${L("Combine multiple PDF documents in the exact order you want — drag rows directly to reorder, with optional metadata scrubbing.", "Gabungkan banyak dokumen PDF sesuai urutan yang diinginkan — seret kartu langsung untuk ubah urutan, plus hapus metadata opsional.")}</p>
+          <h1 class="tool-title">${L("Merge PDF files", "Gabung file PDF")}</h1>
+          <p class="tool-desc">${L("Combine multiple PDFs in the order you want. Drag items to reorder them before saving.", "Satukan beberapa file PDF sesuai urutan. Seret baris file untuk mengatur urutan sebelum disimpan.")}</p>
         </div>
         ${state.files.length ? `
           <div class="tool-head-actions">
@@ -120,8 +120,8 @@ export function createPdfMergeTool({ onCountChange } = {}) {
         <input type="file" id="mergeInput" accept="application/pdf,.pdf" multiple aria-label="${L("Choose PDF files to merge", "Pilih file PDF untuk digabung")}">
         ${UPLOAD_ICON_SVG}
         <div>
-          <p class="dropzone-title">${state.files.length ? L("Add more PDF files", "Tambah file PDF lainnya") : L("Drop two or more PDFs here to combine them", "Seret dua atau lebih PDF ke sini untuk digabungkan")}</p>
-          <p class="dropzone-hint">${L("Drag and drop rows to reorder — merged entirely inside your browser", "Seret dan lepas baris untuk mengubah urutan — diproses 100% di browser")}</p>
+          <p class="dropzone-title">${state.files.length ? L("Add more PDFs", "Tambah PDF lainnya") : L("Drop two or more PDFs here", "Tarik dua atau lebih PDF ke sini")}</p>
+          <p class="dropzone-hint">${L("Drag rows to change page order. Everything runs in your browser.", "Seret baris untuk ubah urutan. Semua diproses langsung di browser.")}</p>
         </div>
         <span class="dropzone-cta">${L("Choose PDFs", "Pilih PDF")}</span>
       </div>

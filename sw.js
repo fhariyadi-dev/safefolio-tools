@@ -1,4 +1,4 @@
-const CACHE_NAME = "safefolio-v2.1.1";
+const CACHE_NAME = "safefolio-v2.2.0";
 
 const PRECACHE_ASSETS = [
   "./",
@@ -8,12 +8,10 @@ const PRECACHE_ASSETS = [
   "./assets/icons/apple-touch-icon.png",
   "./assets/icons/icon-192.png",
   "./assets/icons/icon-512.png",
-  "./assets/fonts/instrument-sans-400.woff2",
-  "./assets/fonts/instrument-sans-500.woff2",
-  "./assets/fonts/instrument-sans-600.woff2",
-  "./assets/fonts/instrument-sans-700.woff2",
-  "./assets/fonts/ibm-plex-mono-400.woff2",
-  "./assets/fonts/ibm-plex-mono-500.woff2",
+  "./assets/fonts/plus-jakarta-sans-400.woff2",
+  "./assets/fonts/plus-jakarta-sans-500.woff2",
+  "./assets/fonts/plus-jakarta-sans-600.woff2",
+  "./assets/fonts/plus-jakarta-sans-700.woff2",
   "./vendor/pdf-lib.min.js",
   "./vendor/jszip.min.js",
   "./vendor/pdf.min.js",
@@ -27,17 +25,19 @@ const PRECACHE_ASSETS = [
   "./src/js/utils/download.js",
   "./src/js/utils/dom.js",
   "./src/js/utils/exif.js",
+  "./src/js/utils/historyDb.js",
   "./src/js/tools/compress.js",
   "./src/js/tools/redactCrop.js",
   "./src/js/tools/exifTool.js",
   "./src/js/tools/watermark.js",
+  "./src/js/tools/pdfCompress.js",
   "./src/js/tools/pdfMerge.js",
   "./src/js/tools/pdfSplit.js",
-  "./src/js/tools/pdfCompress.js",
   "./src/js/tools/pdfStamp.js",
   "./src/js/tools/pdfMeta.js",
   "./src/js/tools/imgToPdf.js",
   "./src/js/tools/pdfToImg.js",
+  "./src/js/tools/historyTool.js",
 ];
 
 self.addEventListener("install", (event) => {
@@ -61,7 +61,6 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Heavy vendored engines & self-hosted fonts: Cache-First (instant load, works offline)
   const isImmutableAsset =
     url.pathname.includes("/vendor/") || url.pathname.includes("/assets/fonts/");
 
@@ -81,7 +80,6 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // App shell (HTML/CSS/JS): Network-First with seamless offline cache fallback
   event.respondWith(
     fetch(event.request)
       .then((res) => {

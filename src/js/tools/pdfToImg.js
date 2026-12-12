@@ -157,9 +157,9 @@ export function createPdfToImgTool({ onCountChange } = {}) {
           <div class="field">
             <label for="p2iScale">${L("Resolution scale", "Skala resolusi")}</label>
             <select id="p2iScale" class="select">
-              <option value="1" ${state.scale === 1 ? "selected" : ""}>1× (72 DPI — ${L("fast preview", "pratinjau cepat")})</option>
-              <option value="2" ${state.scale === 2 ? "selected" : ""}>2× (144 DPI — ${L("balanced", "seimbang")})</option>
-              <option value="3" ${state.scale === 3 ? "selected" : ""}>3× (216 DPI — ${L("print sharp", "tajam cetak")})</option>
+              <option value="1" ${state.scale === 1 ? "selected" : ""}>1× (72 DPI, ${L("fast preview", "cepat")})</option>
+              <option value="2" ${state.scale === 2 ? "selected" : ""}>2× (144 DPI, ${L("balanced", "seimbang")})</option>
+              <option value="3" ${state.scale === 3 ? "selected" : ""}>3× (216 DPI, ${L("high detail", "detail tinggi")})</option>
             </select>
           </div>
 

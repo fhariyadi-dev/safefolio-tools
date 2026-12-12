@@ -191,8 +191,8 @@ export function createPdfSplitTool({ onCountChange } = {}) {
           <input type="file" id="splitInput" accept="application/pdf,.pdf" aria-label="${L("Choose a PDF file to split or rotate", "Pilih PDF untuk dipisah atau diputar")}">
           ${UPLOAD_ICON_SVG}
           <div>
-            <p class="dropzone-title">${L("Drop a PDF here to view pages", "Seret PDF ke sini untuk melihat semua halaman")}</p>
-            <p class="dropzone-hint">${L("Thumbnails render locally using vendored pdf.js — no upload required", "Thumbnail dirender lokal memakai pdf.js — tanpa upload ke server")}</p>
+            <p class="dropzone-title">${L("Drop a PDF here to view pages", "Tarik PDF ke sini untuk melihat halaman")}</p>
+            <p class="dropzone-hint">${L("Click pages to select or rotate them, then save what you need.", "Klik halaman untuk memilih atau memutar, lalu simpan yang diperlukan.")}</p>
           </div>
           <span class="dropzone-cta">${L("Choose PDF", "Pilih PDF")}</span>
         </div>

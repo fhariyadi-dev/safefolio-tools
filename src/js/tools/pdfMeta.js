@@ -142,8 +142,8 @@ export function createPdfMetaTool({ onCountChange } = {}) {
     container.innerHTML = `
       <div class="tool-head">
         <div>
-          <h1 class="tool-title">${L("PDF metadata inspector &amp; scrubber", "Pemeriksa &amp; penghapus metadata PDF")}</h1>
-          <p class="tool-desc">${L("Reveal hidden author names, software fingerprints, and timestamps stored inside a PDF, then wipe them in one click.", "Ungkap nama penulis, jejak software, dan tanggal tersembunyi di dalam PDF, lalu bersihkan dalam satu klik.")}</p>
+          <h1 class="tool-title">${L("PDF info &amp; metadata", "Info &amp; metadata PDF")}</h1>
+          <p class="tool-desc">${L("See author names, app info, and dates stored inside a PDF, then clear or edit them.", "Lihat nama penulis, info aplikasi, dan tanggal di dalam PDF, lalu bersihkan atau ubah.")}</p>
         </div>
         ${state.file ? `
           <div class="tool-head-actions">
@@ -157,8 +157,8 @@ export function createPdfMetaTool({ onCountChange } = {}) {
           <input type="file" id="pdfMetaInput" accept="application/pdf,.pdf" aria-label="${L("Choose a PDF to inspect metadata", "Pilih PDF untuk periksa metadata")}">
           ${UPLOAD_ICON_SVG}
           <div>
-            <p class="dropzone-title">${L("Drop a PDF here to inspect hidden document metadata", "Seret PDF ke sini untuk memindai metadata tersembunyi")}</p>
-            <p class="dropzone-hint">${L("Checks Title, Author, Creator software, Producer, and Dates locally", "Memeriksa Judul, Author, aplikasi pembuat, Producer, dan tanggal secara lokal")}</p>
+            <p class="dropzone-title">${L("Drop a PDF here to check its metadata", "Tarik PDF ke sini untuk cek metadata")}</p>
+            <p class="dropzone-hint">${L("Shows Title, Author, Creator app, Producer, and dates.", "Menampilkan Judul, Author, aplikasi pembuat, Producer, dan tanggal.")}</p>
           </div>
           <span class="dropzone-cta">${L("Inspect PDF", "Periksa PDF")}</span>
         </div>

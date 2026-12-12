@@ -964,6 +964,42 @@
   color: var(--ink-secondary);
 }
 
+/* Empty state card for Local History */
+.empty-panel {
+  margin-top: 8px;
+  padding: 44px 24px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  text-align: center;
+}
+
+.empty-panel-icon {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 14px;
+  border-radius: 12px;
+  background: var(--surface-muted);
+  color: var(--ink-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.empty-panel h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.empty-panel p {
+  margin: 6px auto 0;
+  max-width: 46ch;
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
 /* Toast notifications */
 .toast-stack {
   position: fixed;

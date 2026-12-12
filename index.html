@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; worker-src 'self' blob:; connect-src 'self' blob: data:; font-src 'self'; object-src 'none'; base-uri 'self';">
-  <title>SafeFolio — Private Image &amp; PDF Workbench</title>
-  <meta name="description" content="Zero-upload image and PDF workbench: compress, crop & redact, strip EXIF/GPS, watermark, merge, split, compress PDFs, and scrub PDF metadata completely offline.">
+  <title>SafeFolio | Image &amp; PDF Tools</title>
+  <meta name="description" content="Simple offline image and PDF tools that run directly in your browser. Compress, crop, blur sensitive info, remove EXIF, and edit PDFs privately.">
   <meta name="theme-color" content="#11161D">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -41,7 +41,7 @@
           </svg>
           <div class="brand-lockup">
             <span class="brand-name">SafeFolio</span>
-            <span class="brand-tagline" data-i18n="brand.tagline">Private Image &amp; PDF Workbench</span>
+            <span class="brand-tagline" data-i18n="brand.tagline">Image &amp; PDF tools</span>
           </div>
         </a>
       </div>
@@ -209,9 +209,27 @@
                   </span>
                   <span class="rail-copy">
                     <span class="rail-label" data-i18n="nav.pdfToImg.title">PDF to Images</span>
-                    <span class="rail-sub" data-i18n="nav.pdfToImg.sub">Render pages to PNG/JPEG</span>
+                    <span class="rail-sub" data-i18n="nav.pdfToImg.sub">Save pages as PNG or JPG</span>
                   </span>
                   <span class="rail-count" data-count-for="pdf-to-img" hidden>0</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <div class="rail-group">
+            <h2 class="rail-group-title" data-i18n="nav.saved">Saved</h2>
+            <ul class="rail-list">
+              <li>
+                <button type="button" class="rail-item" data-tool="history">
+                  <span class="rail-icon" aria-hidden="true">
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M10 6.5V10l2.5 1.5"/></svg>
+                  </span>
+                  <span class="rail-copy">
+                    <span class="rail-label" data-i18n="nav.history.title">Local History</span>
+                    <span class="rail-sub" data-i18n="nav.history.sub">Recent files on this device</span>
+                  </span>
+                  <span class="rail-count" data-count-for="history" hidden>0</span>
                 </button>
               </li>
             </ul>
@@ -221,10 +239,10 @@
         <div class="rail-footer">
           <div class="shortcut-hint">
             <kbd>Ctrl</kbd><span>+</span><kbd>V</kbd>
-            <span data-i18n="rail.pasteHint">Paste image anywhere</span>
+            <span data-i18n="rail.pasteHint">Paste image</span>
           </div>
           <p class="rail-note" data-i18n="rail.offlineNote">
-            Every engine is vendored locally. Turn off Wi-Fi and SafeFolio still works.
+            Files stay on your device. Works even without internet.
           </p>
         </div>
       </aside>

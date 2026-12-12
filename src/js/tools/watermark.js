@@ -21,7 +21,7 @@ function drawWatermarkOnCanvas(canvas, img, opts) {
   ctx.save();
   ctx.globalAlpha = opts.opacity / 100;
   ctx.fillStyle = opts.color;
-  ctx.font = `600 ${baseSize}px "Instrument Sans", -apple-system, sans-serif`;
+  ctx.font = `600 ${baseSize}px "Plus Jakarta Sans", -apple-system, sans-serif`;
   ctx.textBaseline = "middle";
   ctx.shadowColor = "rgba(0, 0, 0, 0.25)";
   ctx.shadowBlur = Math.max(2, baseSize * 0.08);
@@ -77,7 +77,7 @@ export function createWatermarkTool({ onCountChange } = {}) {
   const state = {
     items: [],
     previewIdx: 0,
-    text: "CONFIDENTIAL — VERIFICATION ONLY",
+    text: "COPY - FOR VERIFICATION ONLY",
     position: "tile",
     sizePct: 5,
     opacity: 34,
@@ -177,8 +177,8 @@ export function createWatermarkTool({ onCountChange } = {}) {
     container.innerHTML = `
       <div class="tool-head">
         <div>
-          <h1 class="tool-title">${L("Batch watermark", "Watermark massal")}</h1>
-          <p class="tool-desc">${L("Stamp a text mark or repeating diagonal pattern across one or many images with live preview before exporting.", "Pasang stempel teks di sudut atau pola diagonal penuh ke satu maupun banyak gambar sekaligus dengan pratinjau langsung.")}</p>
+          <h1 class="tool-title">${L("Watermark images", "Watermark foto")}</h1>
+          <p class="tool-desc">${L("Add corner text or a repeating pattern to one or many photos with a live preview.", "Tambahkan teks di sudut atau pola berulang ke satu maupun banyak foto dengan pratinjau langsung.")}</p>
         </div>
         ${state.items.length ? `
           <div class="tool-head-actions">
@@ -191,8 +191,8 @@ export function createWatermarkTool({ onCountChange } = {}) {
         <input type="file" id="wmInput" accept="image/*" multiple aria-label="${L("Choose images to watermark", "Pilih gambar untuk diberi watermark")}">
         ${UPLOAD_ICON_SVG}
         <div>
-          <p class="dropzone-title">${state.items.length ? L("Add more images to batch", "Tambah gambar lagi ke batch") : L("Drop images here to add a watermark", "Seret gambar ke sini untuk memberi watermark")}</p>
-          <p class="dropzone-hint">${L("Great for ID verification copies, drafts, or client proofs — or press Ctrl+V", "Cocok untuk salinan KTP verifikasi, draf, atau pratinjau klien — atau tekan Ctrl+V")}</p>
+          <p class="dropzone-title">${state.items.length ? L("Add more images", "Tambah gambar lagi") : L("Drop images here to add a watermark", "Tarik gambar ke sini untuk diberi watermark")}</p>
+          <p class="dropzone-hint">${L("Handy for ID copies, drafts, or client previews. Ctrl+V supported.", "Cocok untuk salinan KTP, draf, atau pratinjau klien. Mendukung Ctrl+V.")}</p>
         </div>
         <span class="dropzone-cta">${L("Choose images", "Pilih gambar")}</span>
       </div>

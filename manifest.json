@@ -1,7 +1,7 @@
 {
-  "name": "SafeFolio — Private Image & PDF Workbench",
+  "name": "SafeFolio",
   "short_name": "SafeFolio",
-  "description": "Zero-upload, offline-ready image and PDF toolkit that runs strictly inside your browser.",
+  "description": "Simple offline image and PDF tools that run directly in your browser.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

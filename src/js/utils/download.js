@@ -1,8 +1,14 @@
 /**
- * Client-side Blob download, ZIP packaging, and image loading helpers.
+ * Client-side Blob download, ZIP packaging, image loading, and automatic local history recording.
  */
 
-export function downloadBlob(blob, filename) {
+import { saveHistoryEntry } from "./historyDb.js";
+
+function inferToolId() {
+  return window.location.hash.replace(/^#/, "") || "compress";
+}
+
+export function downloadBlob(blob, filename, { saveToHistory = true, toolId } = {}) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
@@ -11,9 +17,17 @@ export function downloadBlob(blob, filename) {
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1500);
+
+  if (saveToHistory) {
+    saveHistoryEntry({
+      name: filename,
+      blob,
+      toolId: toolId || inferToolId(),
+    });
+  }
 }
 
-export async function downloadZip(entries, zipFilename) {
+export async function downloadZip(entries, zipFilename, options = {}) {
   if (!window.JSZip) {
     throw new Error("JSZip library is not loaded.");
   }
@@ -37,7 +51,7 @@ export async function downloadZip(entries, zipFilename) {
   }
 
   const zipBlob = await zip.generateAsync({ type: "blob" });
-  downloadBlob(zipBlob, zipFilename);
+  downloadBlob(zipBlob, zipFilename, options);
 }
 
 export function loadImageElement(fileOrBlob) {

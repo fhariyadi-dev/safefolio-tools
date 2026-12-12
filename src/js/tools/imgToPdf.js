@@ -145,7 +145,7 @@ export function createImgToPdfTool({ onCountChange } = {}) {
       <div class="tool-head">
         <div>
           <h1 class="tool-title">${L("Images to PDF", "Gambar ke PDF")}</h1>
-          <p class="tool-desc">${L("Pack scanned receipts, photos, or screenshots into a single print-ready PDF — drag rows directly to reorder pages.", "Susun scan kwitansi, foto, atau screenshot menjadi satu file PDF siap cetak — seret baris langsung untuk mengatur urutan halaman.")}</p>
+          <p class="tool-desc">${L("Turn photos, receipts, or screenshots into a single PDF. Drag items to set page order.", "Ubah foto, kwitansi, atau screenshot menjadi satu file PDF. Seret baris untuk atur urutan halaman.")}</p>
         </div>
         ${state.items.length ? `
           <div class="tool-head-actions">
@@ -158,8 +158,8 @@ export function createImgToPdfTool({ onCountChange } = {}) {
         <input type="file" id="i2pInput" accept="image/*" multiple aria-label="${L("Choose images to convert to PDF", "Pilih gambar untuk diubah ke PDF")}">
         ${UPLOAD_ICON_SVG}
         <div>
-          <p class="dropzone-title">${state.items.length ? L("Add more images", "Tambah gambar lagi") : L("Drop images here to assemble a PDF", "Seret gambar ke sini untuk dirangkai menjadi PDF")}</p>
-          <p class="dropzone-hint">${L("PNG, JPEG, WebP, AVIF — drag rows to reorder, or press Ctrl+V", "PNG, JPEG, WebP, AVIF — seret baris untuk urutkan, atau tekan Ctrl+V")}</p>
+          <p class="dropzone-title">${state.items.length ? L("Add more images", "Tambah gambar lagi") : L("Drop images here to create a PDF", "Tarik gambar ke sini untuk dijadikan PDF")}</p>
+          <p class="dropzone-hint">${L("PNG, JPG, WebP, or AVIF. Drag rows to reorder, or press Ctrl+V.", "PNG, JPG, WebP, atau AVIF. Seret baris untuk urutkan, atau tekan Ctrl+V.")}</p>
         </div>
         <span class="dropzone-cta">${L("Choose images", "Pilih gambar")}</span>
       </div>

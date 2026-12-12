@@ -9,8 +9,10 @@ import { createPdfStampTool } from "./tools/pdfStamp.js";
 import { createPdfMetaTool } from "./tools/pdfMeta.js";
 import { createImgToPdfTool } from "./tools/imgToPdf.js";
 import { createPdfToImgTool } from "./tools/pdfToImg.js";
+import { createHistoryTool } from "./tools/historyTool.js";
 import { applyStaticI18n, setLang, onLangChange, t } from "./utils/i18n.js";
 import { showToast } from "./utils/dom.js";
+import { getHistoryCount } from "./utils/historyDb.js";
 
 // Point pdf.js worker strictly to our local vendored file (zero CDN requests)
 if (window.pdfjsLib) {
@@ -29,6 +31,7 @@ const TOOL_REGISTRY = {
   "pdf-meta": createPdfMetaTool,
   "img-to-pdf": createImgToPdfTool,
   "pdf-to-img": createPdfToImgTool,
+  history: createHistoryTool,
 };
 
 const toolInstances = new Map();
@@ -265,6 +268,18 @@ okPrivacyBtn?.addEventListener("click", () => privacyDialog?.close());
 privacyDialog?.addEventListener("click", (e) => {
   if (e.target === privacyDialog) privacyDialog.close();
 });
+
+// Keep Local History sidebar badge in sync whenever any file is downloaded
+async function syncHistoryBadge() {
+  const count = await getHistoryCount();
+  updateRailCount("history", count);
+  if (activeToolId === "history") {
+    toolInstances.get("history")?.refresh?.();
+  }
+}
+
+window.addEventListener("safefolio:history-changed", syncHistoryBadge);
+syncHistoryBadge();
 
 // Boot initial tool from URL hash or default to Compress & Convert
 const initialHash = window.location.hash.replace(/^#/, "");

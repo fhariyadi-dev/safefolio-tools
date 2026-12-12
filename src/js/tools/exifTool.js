@@ -95,8 +95,8 @@ export function createExifTool({ onCountChange } = {}) {
     container.innerHTML = `
       <div class="tool-head">
         <div>
-          <h1 class="tool-title">${L("EXIF &amp; GPS metadata scrubber", "Pemeriksa &amp; penghapus EXIF/GPS")}</h1>
-          <p class="tool-desc">${L("Inspect camera model, timestamps, and hidden GPS coordinates embedded in your photos, then strip them losslessly before sharing.", "Periksa model kamera, tanggal, dan koordinat GPS tersembunyi pada foto kamu, lalu hapus tanpa menurunkan kualitas gambar.")}</p>
+          <h1 class="tool-title">${L("Remove EXIF &amp; GPS data", "Hapus data EXIF &amp; GPS")}</h1>
+          <p class="tool-desc">${L("Check camera info, dates, and GPS location inside your photos, then remove them without lowering image quality.", "Cek info kamera, tanggal, dan lokasi GPS di dalam foto, lalu bersihkan tanpa mengurangi kualitas gambar.")}</p>
         </div>
         ${state.items.length ? `
           <div class="tool-head-actions">
@@ -109,8 +109,8 @@ export function createExifTool({ onCountChange } = {}) {
         <input type="file" id="exifInput" accept="image/jpeg,image/png,image/webp" multiple aria-label="${L("Choose photos to inspect metadata", "Pilih foto untuk periksa metadata")}">
         ${UPLOAD_ICON_SVG}
         <div>
-          <p class="dropzone-title">${state.items.length ? L("Inspect more photos", "Periksa foto lainnya") : L("Drop photos here to scan for EXIF &amp; GPS data", "Seret foto ke sini untuk memindai data EXIF &amp; GPS")}</p>
-          <p class="dropzone-hint">${L("Lossless binary scrubbing for JPEG and PNG — or press Ctrl+V", "Pembersihan biner lossless untuk JPEG & PNG — atau tekan Ctrl+V")}</p>
+          <p class="dropzone-title">${state.items.length ? L("Check more photos", "Cek foto lainnya") : L("Drop photos here to check EXIF &amp; GPS info", "Tarik foto ke sini untuk cek info EXIF &amp; GPS")}</p>
+          <p class="dropzone-hint">${L("Works on JPG and PNG without re-compressing pixels. Ctrl+V supported.", "Berjalan di JPG dan PNG tanpa kompres ulang gambar. Mendukung Ctrl+V.")}</p>
         </div>
         <span class="dropzone-cta">${L("Scan photos", "Pindai foto")}</span>
       </div>

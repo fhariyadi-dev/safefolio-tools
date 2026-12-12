@@ -29,7 +29,7 @@ export function createPdfStampTool({ onCountChange } = {}) {
     pageCount: 0,
     previewCanvas: null, // cached base page 1 canvas
     enableWatermark: true,
-    wmText: "CONFIDENTIAL — COPY ONLY",
+    wmText: "COPY - VERIFICATION ONLY",
     wmOpacity: 24,
     wmSize: 42,
     wmAngle: 38,
@@ -232,8 +232,8 @@ export function createPdfStampTool({ onCountChange } = {}) {
           <input type="file" id="pdfStampInput" accept="application/pdf,.pdf" aria-label="${L("Choose a PDF to watermark or number", "Pilih PDF untuk diberi watermark atau nomor")}">
           ${UPLOAD_ICON_SVG}
           <div>
-            <p class="dropzone-title">${L("Drop a PDF here to add watermarks or page numbers", "Seret PDF ke sini untuk tambah watermark atau nomor halaman")}</p>
-            <p class="dropzone-hint">${L("Perfect for contracts, verification copies, proposals, and theses — 100% local", "Cocok untuk kontrak, salinan verifikasi, proposal, dan laporan — 100% lokal")}</p>
+            <p class="dropzone-title">${L("Drop a PDF here to add watermark or page numbers", "Tarik PDF ke sini untuk tambah watermark atau nomor halaman")}</p>
+            <p class="dropzone-hint">${L("Useful for contracts, copies, proposals, and reports.", "Cocok untuk kontrak, salinan dokumen, proposal, dan laporan.")}</p>
           </div>
           <span class="dropzone-cta">${L("Choose PDF", "Pilih PDF")}</span>
         </div>

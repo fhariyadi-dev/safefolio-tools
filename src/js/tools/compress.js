@@ -132,7 +132,7 @@ export function createCompressTool({ onCountChange } = {}) {
       <div class="tool-head">
         <div>
           <h1 class="tool-title">${L("Compress &amp; convert images", "Kompres &amp; konversi gambar")}</h1>
-          <p class="tool-desc">${L("Re-encode PNG, JPEG, or WebP in batches, compare quality before downloading, and strip hidden EXIF metadata on export.", "Kompres massal PNG, JPEG, atau WebP, bandingkan kualitas sebelum unduh, dan bersihkan metadata EXIF secara otomatis.")}</p>
+          <p class="tool-desc">${L("Resize and convert PNG, JPG, or WebP in batches. Compare quality before saving.", "Ubah ukuran dan format PNG, JPG, atau WebP sekaligus. Bandingkan hasil sebelum disimpan.")}</p>
         </div>
         ${state.items.length ? `
           <div class="tool-head-actions">
@@ -146,7 +146,7 @@ export function createCompressTool({ onCountChange } = {}) {
         ${UPLOAD_ICON_SVG}
         <div>
           <p class="dropzone-title">${state.items.length ? L("Add more images", "Tambah gambar lagi") : L("Drop images here or choose files", "Seret gambar ke sini atau pilih file")}</p>
-          <p class="dropzone-hint">${L("PNG, JPEG, WebP, AVIF — or press Ctrl+V to paste a screenshot", "PNG, JPEG, WebP, AVIF — atau tekan Ctrl+V untuk tempel screenshot")}</p>
+          <p class="dropzone-hint">${L("PNG, JPG, WebP, or AVIF. You can also press Ctrl+V to paste a screenshot.", "Mendukung PNG, JPG, WebP, dan AVIF. Bisa juga tempel screenshot pakai Ctrl+V.")}</p>
         </div>
         <span class="dropzone-cta">${L("Choose images", "Pilih gambar")}</span>
       </div>

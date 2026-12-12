@@ -347,8 +347,8 @@ export function createRedactCropTool({ onCountChange } = {}) {
     container.innerHTML = `
       <div class="tool-head">
         <div>
-          <h1 class="tool-title">${L("Redact &amp; crop image", "Sensor &amp; crop gambar")}</h1>
-          <p class="tool-desc">${L("Drag over sensitive details (IDs, bank numbers, addresses) to blur, pixelate, or blackout — and crop to exact aspect ratios completely offline.", "Seret di atas data sensitif (NIK, rekening, alamat, plat nomor) untuk blur, pikselasi, atau blok hitam — plus crop dengan rasio presisi secara offline.")}</p>
+          <h1 class="tool-title">${L("Blur &amp; crop image", "Sensor &amp; crop gambar")}</h1>
+          <p class="tool-desc">${L("Drag over private details like IDs, phone numbers, or addresses to blur or block them out, or crop to standard sizes.", "Seret di atas data pribadi seperti NIK, nomor HP, atau alamat untuk diblur atau ditutup, lalu potong sesuai ukuran.")}</p>
         </div>
         ${state.workingImg ? `
           <div class="tool-head-actions">
@@ -363,8 +363,8 @@ export function createRedactCropTool({ onCountChange } = {}) {
           <input type="file" id="redactInput" accept="image/*" aria-label="${L("Choose an image to redact or crop", "Pilih gambar untuk disensor atau di-crop")}">
           ${UPLOAD_ICON_SVG}
           <div>
-            <p class="dropzone-title">${L("Drop a screenshot, ID scan, or photo here", "Seret screenshot, scan dokumen, atau foto ke sini")}</p>
-            <p class="dropzone-hint">${L("PNG, JPEG, WebP — or press Ctrl+V to paste directly from clipboard", "PNG, JPEG, WebP — atau tekan Ctrl+V untuk tempel langsung dari clipboard")}</p>
+            <p class="dropzone-title">${L("Drop a screenshot or photo here", "Tarik screenshot atau foto ke sini")}</p>
+            <p class="dropzone-hint">${L("PNG, JPG, or WebP. You can also press Ctrl+V from your clipboard.", "PNG, JPG, atau WebP. Bisa langsung tempel dari clipboard dengan Ctrl+V.")}</p>
           </div>
           <span class="dropzone-cta">${L("Choose image", "Pilih gambar")}</span>
         </div>
