@@ -39,6 +39,10 @@ python3 -m http.server 8080
 
 Open `http://localhost:8080` in your browser.
 
+## Install on Mobile
+
+Open https://safefolio-tools.vercel.app on your phone, then tap **Install app** (Android Chrome) or **Share → Add to Home Screen** (iOS Safari) to use SafeFolio offline.
+
 ## Credits & License
 
 - Uses [pdf-lib](https://github.com/Hopding/pdf-lib) (MIT), [PDF.js](https://github.com/mozilla/pdf.js) (Apache-2.0), [JSZip](https://github.com/Stuk/jszip) (MIT), and [Plus Jakarta Sans](https://github.com/tokotype/PlusJakartaSans) (OFL).
