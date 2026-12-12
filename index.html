@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; worker-src 'self' blob:; connect-src 'self' blob: data:; font-src 'self'; object-src 'none'; base-uri 'self';">
+  <title>SafeFolio — Private Image &amp; PDF Workbench</title>
+  <meta name="description" content="Zero-upload image and PDF workbench: compress, crop & redact, strip EXIF/GPS, watermark, merge, split, compress PDFs, and scrub PDF metadata completely offline.">
+  <meta name="theme-color" content="#11161D">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SafeFolio">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./src/css/tokens.css">
+  <link rel="stylesheet" href="./src/css/layout.css">
+  <link rel="stylesheet" href="./src/css/components.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <a href="#compress" class="brand-link" aria-label="SafeFolio home">
+          <svg class="brand-logo" viewBox="0 0 40 40" width="34" height="34" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="sfLogoBg" x1="4" y1="2" x2="36" y2="38" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#2E68FF"/>
+                <stop offset="100%" stop-color="#173EB0"/>
+              </linearGradient>
+            </defs>
+            <rect width="40" height="40" rx="10" fill="url(#sfLogoBg)"/>
+            <rect x="0.75" y="0.75" width="38.5" height="38.5" rx="9.25" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="1.5"/>
+            <path d="M11.5 9.5C11.5 8.67 12.17 8 13 8H22.2L28.5 14.3V29.5C28.5 30.33 27.83 31 27 31H13C12.17 31 11.5 30.33 11.5 29.5V9.5Z" fill="#FFFFFF" fill-opacity="0.96"/>
+            <path d="M22.2 8V13.3C22.2 13.85 22.65 14.3 23.2 14.3H28.5L22.2 8Z" fill="#BFD4FF"/>
+            <rect x="14.5" y="16.5" width="8.5" height="2" rx="1" fill="#9BB8F8"/>
+            <rect x="14.5" y="21" width="6" height="2" rx="1" fill="#C7D9FC"/>
+            <path d="M27.2 19.2L21.5 21.4V25.5C21.5 29.1 24.0 31.8 27.2 33C30.4 31.8 32.9 29.1 32.9 25.5V21.4L27.2 19.2Z" fill="#10B981" stroke="#173EB0" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M24.9 25.9L26.5 27.5L29.8 24.2" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div class="brand-lockup">
+            <span class="brand-name">SafeFolio</span>
+            <span class="brand-tagline" data-i18n="brand.tagline">Private Image &amp; PDF Workbench</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="topbar-controls">
+        <button type="button" class="install-btn" id="installPwaBtn" hidden>
+          <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v9m0 0l-3.5-3.5M10 12l3.5-3.5M4 15.5h12"/></svg>
+          <span data-i18n="topbar.install">Install app</span>
+        </button>
+
+        <div class="segmented-control" role="group" aria-label="Language switcher">
+          <button type="button" class="seg-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="seg-btn" data-lang="id" aria-pressed="false">ID</button>
+        </div>
+
+        <button type="button" class="icon-toggle" id="themeToggleBtn" aria-label="Toggle dark mode" title="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10" cy="10" r="3.5"/><path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M15.3 4.7l-1.4 1.4M6.1 13.9l-1.4 1.4"/></svg>
+          <svg class="icon-moon" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 11.8A6.8 6.8 0 0 1 8.2 3.5a6.8 6.8 0 1 0 8.3 8.3z"/></svg>
+        </button>
+
+        <button type="button" class="privacy-pill" id="privacyAuditBtn" aria-haspopup="dialog" aria-controls="privacyDialog">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span data-i18n="topbar.localOnly">Local only</span>
+          <span class="mono-metric" id="uploadedBytesCounter" data-i18n="topbar.zeroUploaded">0 B uploaded</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="workbench">
+      <aside class="tool-rail" aria-label="Tools">
+        <nav class="rail-nav" id="toolNav">
+          <div class="rail-group">
+            <h2 class="rail-group-title" data-i18n="nav.imageStudio">Image Studio</h2>
+            <ul class="rail-list">
+              <li>
+                <button type="button" class="rail-item is-active" data-tool="compress" aria-current="page">
+                  <span class="rail-icon" aria-hidden="true">
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="14" height="14" rx="2"/><path d="M7 13l3-3 2 2 3-4"/><circle cx="7.5" cy="7.5" r="1"/></svg>
+                  </span>
+                  <span class="rail-copy">
+                    <span class="rail-label" data-i18n="nav.compress.title">Compress &amp; Convert</span>
+                    <span class="rail-sub" data-i18n="nav.compress.sub">WebP, JPEG, compare slider</span>
+                  </span>
+                  <span class="rail-count" data-count-for="compress" hidden>0</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="rail-item" data-tool="redact-crop">
+                  <span class="rail-icon" aria-hidden="true">
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v11h11"/><path d="M3 6h11v11"/><rect x="8.5" y="8.5" width="4" height="4" rx="0.6" fill="currentColor" fill-opacity="0.22"/></svg>
+                  </span>
+                  <span class="rail-copy">
+                    <span class="rail-label" data-i18n="nav.redact.title">Redact &amp; Crop</span>
+                    <span class="rail-sub" data-i18n="nav.redact.sub">Blur sensitive info, ratios</span>
+                  </span>
+                  <span class="rail-count" data-count-for="redact-crop" hidden>0</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="rail-item" data-tool="exif">
+                  <span class="rail-icon" aria-hidden="true">
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.5L4 5v4.8c0 3.7 2.5 6.5 6 7.7 3.5-1.2 6-4 6-7.7V5l-6-2.5z"/><path d="M7.5 10.2l1.7 1.7 3.5-3.6"/></svg>
+                  </span>
+                  <span class="rail-copy">
+                    <span class="rail-label" data-i18n="nav.exif.title">EXIF &amp; GPS Scrubber</span>
+                    <span class="rail-sub" data-i18n="nav.exif.sub">Inspect &amp; strip losslessly</span>
+                  </span>
+                  <span class="rail-count" data-count-for="exif" hidden>0</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="rail-item" data-tool="watermark">
+                  <span class="rail-icon" aria-hidden="true">
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15L15 4"/><rect x="3" y="3" width="14" height="14" rx="2"/><path d="M9 15l6-6"/></svg>
+                  </span>
+                  <span class="rail-copy">
+                    <span class="rail-label" data-i18n="nav.watermark.title">Batch Watermark</span>
+                    <span class="rail-sub" data-i18n="nav.watermark.sub">Corner stamp or full tile</span>
+                  </span>
+                  <span class="rail-count" data-count-for="watermark" hidden>0</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <div class="rail-group">
+            <h2 class="rail-group-title" data-i18n="nav.pdfStudio">PDF Studio</h2>
+            <ul class="rail-list">
+              <li>
+                <button type="button" class="rail-item" data-tool="pdf-compress">
+                  <span class="rail-icon" aria-hidden="true">
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h7l4 4v10H5V3z"/><path d="M10 8v5m0 0l-2-2m2 2l2-2"/></svg>
+                  </span>
+                  <span class="rail-copy">
+                    <span class="rail-label" data-i18n="nav.pdfCompress.title">Compress PDF</span>
+                    <span class="rail-sub" data-i18n="nav.pdfCompress.sub">Shrink file size for uploads</span>
+                  </span>
+                  <span class="rail-count" data-count-for="pdf-compress" hidden>0</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="rail-item" data-tool="pdf-merge">
+                  <span class="rail-icon" aria-hidden="true">
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h6l4 4v10H6V3z"/><path d="M12 3v4h4"/><path d="M4 7v10h9"/></svg>
+                  </span>
+                  <span class="rail-copy">
+                    <span class="rail-label" data-i18n="nav.pdfMerge.title">Merge &amp; Reorder</span>
+                    <span class="rail-sub" data-i18n="nav.pdfMerge.sub">Drag order &amp; combine PDFs</span>
+                  </span>
+                  <span class="rail-count" data-count-for="pdf-merge" hidden>0</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="rail-item" data-tool="pdf-split">
+                  <span class="rail-icon" aria-hidden="true">
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6" height="14" rx="1"/><rect x="11" y="3" width="6" height="14" rx="1"/><path d="M9 10h2"/></svg>
+                  </span>
+                  <span class="rail-copy">
+                    <span class="rail-label" data-i18n="nav.pdfSplit.title">Split &amp; Rotate</span>
+                    <span class="rail-sub" data-i18n="nav.pdfSplit.sub">Pick pages, rotate, extract</span>
+                  </span>
+                  <span class="rail-count" data-count-for="pdf-split" hidden>0</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="rail-item" data-tool="pdf-stamp">
+                  <span class="rail-icon" aria-hidden="true">
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h7l4 4v10H5V3z"/><path d="M7.5 12.5l5-5"/><path d="M12.5 14h1.5"/></svg>
+                  </span>
+                  <span class="rail-copy">
+                    <span class="rail-label" data-i18n="nav.pdfStamp.title">Watermark &amp; Numbers</span>
+                    <span class="rail-sub" data-i18n="nav.pdfStamp.sub">Stamp text &amp; page numbers</span>
+                  </span>
+                  <span class="rail-count" data-count-for="pdf-stamp" hidden>0</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="rail-item" data-tool="pdf-meta">
+                  <span class="rail-icon" aria-hidden="true">
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h7l4 4v10H5V3z"/><path d="M8 10h4M8 13h3"/></svg>
+                  </span>
+                  <span class="rail-copy">
+                    <span class="rail-label" data-i18n="nav.pdfMeta.title">PDF Metadata</span>
+                    <span class="rail-sub" data-i18n="nav.pdfMeta.sub">Inspect &amp; scrub document info</span>
+                  </span>
+                  <span class="rail-count" data-count-for="pdf-meta" hidden>0</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="rail-item" data-tool="img-to-pdf">
+                  <span class="rail-icon" aria-hidden="true">
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="14" height="12" rx="1.5"/><path d="M6 12l2.5-2.5 2 2 3.5-4"/><path d="M10 16v2"/></svg>
+                  </span>
+                  <span class="rail-copy">
+                    <span class="rail-label" data-i18n="nav.imgToPdf.title">Images to PDF</span>
+                    <span class="rail-sub" data-i18n="nav.imgToPdf.sub">A4, Letter, drag reorder</span>
+                  </span>
+                  <span class="rail-count" data-count-for="img-to-pdf" hidden>0</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="rail-item" data-tool="pdf-to-img">
+                  <span class="rail-icon" aria-hidden="true">
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h7l4 4v10H5V3z"/><path d="M8 12l2-2 2 2 1.5-1.5"/></svg>
+                  </span>
+                  <span class="rail-copy">
+                    <span class="rail-label" data-i18n="nav.pdfToImg.title">PDF to Images</span>
+                    <span class="rail-sub" data-i18n="nav.pdfToImg.sub">Render pages to PNG/JPEG</span>
+                  </span>
+                  <span class="rail-count" data-count-for="pdf-to-img" hidden>0</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </nav>
+
+        <div class="rail-footer">
+          <div class="shortcut-hint">
+            <kbd>Ctrl</kbd><span>+</span><kbd>V</kbd>
+            <span data-i18n="rail.pasteHint">Paste image anywhere</span>
+          </div>
+          <p class="rail-note" data-i18n="rail.offlineNote">
+            Every engine is vendored locally. Turn off Wi-Fi and SafeFolio still works.
+          </p>
+        </div>
+      </aside>
+
+      <main class="stage" id="toolStage" tabindex="-1">
+        <!-- Active tool renders here -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Privacy Audit Modal -->
+  <dialog class="modal" id="privacyDialog" aria-labelledby="privacyDialogTitle">
+    <div class="modal-head">
+      <h2 id="privacyDialogTitle" data-i18n="privacy.title">Local-only verification</h2>
+      <button type="button" class="icon-btn" id="closePrivacyDialog" aria-label="Close dialog">
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 5l10 10M15 5L5 15"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-lead" data-i18n="privacy.lead">Your files never leave this device. Verify live in your browser DevTools Network tab.</p>
+      <dl class="audit-list">
+        <div class="audit-row">
+          <dt data-i18n="privacy.csp">Network policy</dt>
+          <dd class="mono-metric">CSP connect-src 'self' blob: data:</dd>
+        </div>
+        <div class="audit-row">
+          <dt data-i18n="privacy.external">External requests</dt>
+          <dd class="mono-metric" id="auditExternalCount">0 detected</dd>
+        </div>
+        <div class="audit-row">
+          <dt data-i18n="privacy.offline">Offline cache (PWA)</dt>
+          <dd class="mono-metric" id="auditSwStatus">Checking…</dd>
+        </div>
+        <div class="audit-row">
+          <dt data-i18n="privacy.engines">Vendored engines</dt>
+          <dd class="mono-metric">pdf-lib, pdf.js, JSZip, Canvas API</dd>
+        </div>
+        <div class="audit-row">
+          <dt data-i18n="privacy.uploaded">Session data uploaded</dt>
+          <dd class="mono-metric text-emerald">0 B</dd>
+        </div>
+      </dl>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-primary" id="okPrivacyDialog" data-i18n="common.close">Close</button>
+    </div>
+  </dialog>
+
+  <!-- Before / After Image Compare Modal -->
+  <dialog class="modal modal-wide" id="compareDialog" aria-labelledby="compareDialogTitle">
+    <div class="modal-head">
+      <div>
+        <h2 id="compareDialogTitle">Compare before &amp; after</h2>
+        <p class="modal-sub" id="compareMetaLine"></p>
+      </div>
+      <button type="button" class="icon-btn" id="closeCompareDialog" aria-label="Close comparison">
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 5l10 10M15 5L5 15"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="compare-stage" id="compareStage">
+        <img id="compareAfterImg" class="compare-img" alt="Compressed image">
+        <div class="compare-before-clip" id="compareBeforeClip">
+          <img id="compareBeforeImg" class="compare-img" alt="Original image">
+        </div>
+        <div class="compare-divider" id="compareDivider" aria-hidden="true">
+          <span class="compare-knob">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6l-4 4 4 4M13 6l4 4-4 4"/></svg>
+          </span>
+        </div>
+        <span class="compare-tag compare-tag-left" id="compareBeforeLabel">Original</span>
+        <span class="compare-tag compare-tag-right" id="compareAfterLabel">Compressed</span>
+        <input type="range" id="compareRange" class="compare-range" min="0" max="100" value="50" aria-label="Comparison split position">
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Local vendored libraries (zero CDN dependency) -->
+  <script src="./vendor/pdf-lib.min.js"></script>
+  <script src="./vendor/jszip.min.js"></script>
+  <script src="./vendor/pdf.min.js"></script>
+  <script type="module" src="./src/js/main.js"></script>
+</body>
+</html>
